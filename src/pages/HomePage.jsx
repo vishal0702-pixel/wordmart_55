@@ -141,8 +141,29 @@ export function HomePage() {
           </button>
         </header>
 
-        <main className="space-y-5 px-4 pt-4">
-          {/* 1. 4 CLEAN ICON-LED SECTIONS RIGHT BELOW SEARCH */}
+        <main className="space-y-5 px-4 pt-3.5">
+          {/* 1. WOOD SERVICES STRIP RIGHT BELOW SEARCH BAR */}
+          <section className="home-stagger space-y-2">
+            <div className="flex items-center justify-between">
+              <h2 className="text-[13px] font-bold text-[#181411]">Wood Services</h2>
+              <Link to="/services" className="text-[11px] font-bold text-[#5B3E2B]">
+                View All ›
+              </Link>
+            </div>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              {SERVICE_CATEGORIES.map((srv) => (
+                <Link
+                  key={srv.id}
+                  to={`/services/${srv.id}`}
+                  className="tap-scale shrink-0 rounded-full border border-[#DDD2C2] bg-white px-3.5 py-2 text-[11.5px] font-semibold text-[#432C1E] shadow-[0_2px_8px_-6px_rgba(24,20,17,0.18)]"
+                >
+                  {srv.shortName}
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* 2. 4 CLEAN ICON-LED SECTIONS */}
           <section className="home-stagger grid grid-cols-2 gap-2.5">
             {coreSections.map((sec) => {
               const Icon = sec.icon;
@@ -277,28 +298,7 @@ export function HomePage() {
             </Link>
           </section>
 
-          {/* 6. Services Strip */}
-          <section className="home-stagger space-y-2">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[15px] font-bold text-[#181411]">Wood Services</h2>
-              <Link to="/services" className="text-[11.5px] font-bold text-[#5B3E2B]">
-                View All ›
-              </Link>
-            </div>
-            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-              {SERVICE_CATEGORIES.map((srv) => (
-                <Link
-                  key={srv.id}
-                  to={`/services/${srv.id}`}
-                  className="tap-scale shrink-0 rounded-full border border-[#DDD2C2] bg-white px-3.5 py-2 text-[11.5px] font-semibold text-[#432C1E]"
-                >
-                  {srv.shortName}
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          {/* 7. Trending Verified Products (Editorial Photo Grid) */}
+          {/* 6. Trending Verified Products (Editorial Photo Grid) */}
           <section className="home-stagger">
             <div className="mb-2.5 flex items-center justify-between">
               <h2 className="text-[15px] font-bold text-[#181411]">Trending &amp; Featured</h2>
